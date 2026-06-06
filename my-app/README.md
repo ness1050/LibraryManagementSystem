@@ -20,17 +20,87 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## Learn More
+# LibraryManagementSystem
+The Library Management System is a comprehensive digital solution designed to streamline library operations for schools, universities, community libraries, or private collections. It replaces traditional manual processes (ledger books, card catalogs) with an intuitive, responsive, and scalable web application.
 
-To learn more about Next.js, take a look at the following resources:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Skeleton of Project 
+library-management-system/
+├── app/                          # Next.js App Router
+│   ├── (auth)/                   # Authentication group
+│   │   ├── login/
+│   │   ├── register/
+│   │   └── layout.tsx
+│   ├── (dashboard)/              # Protected dashboard group
+│   │   ├── admin/
+│   │   ├── librarian/
+│   │   ├── member/
+│   │   └── layout.tsx
+│   ├── api/                      # API Routes
+│   │   ├── books/
+│   │   ├── members/
+│   │   ├── transactions/
+│   │   └── auth/
+│   ├── books/
+│   ├── members/
+│   ├── transactions/
+│   ├── layout.tsx                # Root layout
+│   ├── globals.css
+│   └── page.tsx                  # Landing / Home
+│
+├── components/                   # Reusable UI components
+│   ├── ui/                       # Shadcn/ui style components
+│   │   ├── Button.tsx
+│   │   ├── Card.tsx
+│   │   ├── Table.tsx
+│   │   ├── Modal.tsx
+│   │   └── ...
+│   ├── forms/                    # Form components
+│   ├── layout/                   # Navbar, Sidebar, Footer
+│   ├── books/                    # Book-specific components
+│   ├── tables/                   # Data tables
+│   └── common/                   # Shared (SearchBar, StatusBadge, etc.)
+│
+├── lib/                          # Utilities & configs
+│   ├── utils.ts
+│   ├── prisma.ts                 # if using Prisma
+│   └── constants.ts
+│
+├── hooks/                        # Custom React hooks
+│
+├── types/                        # TypeScript definitions
+│   ├── index.ts
+│   ├── book.ts
+│   ├── user.ts
+│   └── transaction.ts
+│
+├── public/                       # Static assets
+│   ├── images/
+│   ├── icons/
+│   └── covers/                   # Default book covers
+│
+├── styles/                       # Additional CSS if needed
+│
+├── prisma/                       # If using Prisma ORM
+│   └── schema.prisma
+│
+├── .env.example
+├── .env.local
+├── .gitignore
+├── next.config.mjs
+├── tailwind.config.ts
+├── tsconfig.json
+├── package.json
+├── README.md
+└── components.json               # if using shadcn/ui
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Roadmap
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# 1 Setup Phase – Initialize Next.js + Tailwind + TypeScript
+# 2 Authentication – Implement login system
+# 3 Core UI – Build layout (sidebar + navbar)
+# 4 Book Module – CRUD + Search
+# 5 Transaction Module – Issue & Return books
+# 6 Member Module
+# 7 Dashboard & Reports
+# 8 Polish – Responsive, accessibility, loading states
